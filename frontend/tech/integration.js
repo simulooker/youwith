@@ -1,10 +1,14 @@
+import {drawVectorField} from './integration-field.js?v=1';
 import {THREE,createViewer,solid} from './lab-viewer.js?v=6';
-import {INTEGRATION_CASES} from './integration-scenarios.js?v=1';
+import {INTEGRATION_CASES as SAVED_CASES} from './integration-scenarios.js?v=1';
+import {VECTOR_LESSONS,SYMBOLS,mountVectorLesson,mountElement} from './vector-calculus.js?v=2';
+const INTEGRATION_CASES=[...SAVED_CASES,...VECTOR_LESSONS];
 import {revealExplanation} from './lab-interface.js?v=1';
 
 const v=createViewer({cameraPosition:[9,7.2,14],target:[0,1.1,0]});
 if(v){
  const $=id=>document.getElementById(id),cyan=0x75d9df,gold=0xf0cb80,rose=0xf0a7bc,up=new THREE.Vector3(0,1,0),dummy=new THREE.Object3D();
+ let vectorScene=null,element=null,symbolKey=null;
  let caseIndex=0,step=0,angleIndex=0,root=null,labels=[],blocks=null,level=null,patch=null,normalArrow=null,traveller=null,cursor=null,animation=null,rotation=null,selected=-1,drawnCount=-1;
  const format=n=>Number(n.toFixed(5)).toLocaleString('ko-KR',{maximumFractionDigits:5});
  const data=()=>INTEGRATION_CASES[caseIndex];
@@ -16,7 +20,7 @@ if(v){
  function clear(){
   if(root){v.scene.remove(root);const geometries=new Set(),materials=new Set();root.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)materials.add(o.material);});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());}
   for(const l of labels)l.element.remove();for(let i=v.labels.length-1;i>=0;i--)if(labels.includes(v.labels[i]))v.labels.splice(i,1);
-  labels=[];root=new THREE.Group();v.scene.add(root);blocks=null;patch=null;normalArrow=null;traveller=null;cursor=null;drawnCount=-1;rotation=null;
+  v.canvas.dataset.fieldCount="0";vectorScene=null;element=null;labels=[];root=new THREE.Group();v.scene.add(root);blocks=null;patch=null;normalArrow=null;traveller=null;cursor=null;drawnCount=-1;rotation=null;
  }
  function field(d){
   if(d.id==='displacement'){
@@ -35,9 +39,9 @@ if(v){
   }else if(d.id==='mass'){
    wireCube([4,4,4],[0,1.4,0]);label('부피 V · 1 m³',[-2.6,-1,0]);label('밀도 ρ [kg/m³] · x →',[0,4.05,0]);
   }else{
-   for(let x=-1;x<=1;x++)for(let z=-1;z<=1;z++){const arrow=new THREE.ArrowHelper(up,new THREE.Vector3(x*1.5,-1.7,z*1.5),5.1,cyan,.3,.16);root.add(arrow);}
+   v.canvas.dataset.fieldCount=String(drawVectorField(root,'uniform'));
    patch=new THREE.Group();patch.position.y=1;root.add(patch);normalArrow=new THREE.ArrowHelper(up,new THREE.Vector3(0,1,0),2.3,gold,.35,.18);root.add(normalArrow);
-   label('흐름 F · 2 m/s',[-2.3,3.9,0]);label('面 S · 4 m²',[2.6,.8,0]);
+   label('흐름 F · 2 m/s',[-2.3,3.9,0]);label('면 S · 4 m²',[2.6,.8,0]);
   }
  }
  function createBlocks(d,l){
@@ -55,20 +59,27 @@ if(v){
  }
  function fluxQuaternion(o){return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(vector(o.basis.u),vector(o.normal),vector(o.basis.v)));}
  function build(){
-  clear();const d=data();field(d);const index=d.steps[step].level;level=d.levels[index??0];
+  clear();const d=data();if(d.vectorLesson){vectorScene=mountVectorLesson(v,root,d.id,step,label);updateCopy();play();return;}field(d);const index=d.steps[step].level;level=d.levels[index??0];
   if(index!==null||d.id==='mass'||d.id==='flux')blocks=createBlocks(d,index===null&&d.id==='flux'?{parts:[{center:[0,0,0],size:[2,2,0],value:2}]}:level);
   if(patch){patch.quaternion.copy(fluxQuaternion(orientation()));normalArrow.setDirection(vector(orientation().normal));}
   updateCopy();play();
  }
+ function updateSceneEquations(d){
+  const equations={displacement:'v(t) = 2 − t · 0 ≤ t ≤ 3 s',volume:'f(x,y) = 1 + x/4 + y/4 · D = [0,2]²',mass:'ρ(x,y,z) = 1 + x · V = [0,1]³',flux:'벡터장 F(x,y,z) = (0,0,2) m/s',line:'힘의 벡터장 F(x,y,z) = (−y,x,0)',gradient:step===3?'열유속 벡터장 q = −k∇T · 그림은 k = 1':'기울기 벡터장 ∇T(x,y) = (2x,2y)',curl:'속도 벡터장 F(x,y,z) = (−y,x,0)',divergence:'속도 벡터장 F(x,y,z) = (x,y,z)',stokes:'벡터장 F(x,y,z) = (−y,x,0)',gauss:'벡터장 F(x,y,z) = (x,y,z)'};
+  $('integral-field-equation').textContent=equations[d.id];
+  const isField=d.vectorLesson||d.id==='flux';
+  $('field-key').textContent=isField?(d.id==='gradient'&&step===3?'분홍색: 열유속 벡터장':'하늘색: 각 위치의 벡터장')+' · 화살표 길이 ∝ 크기 · 금색: 경로·법선·관찰 대상':'각 조각의 값 × 작은 구간·면적·부피를 더합니다.';
+ }
  function currentLevel(){const d=data(),i=d.steps[step].level;return i===null?null:(orientation()?.levels||d.levels)[i];}
  function exact(){return orientation()?.flux??data().exact;}
  function updateCopy(){
-  const d=data(),s=d.steps[step],l=currentLevel();
+  const d=data(),s=d.steps[step];updateSceneEquations(d);if(d.vectorLesson){updateVectorCopy(d,s);return;}const l=currentLevel();
+  document.querySelector('.integral-stats').hidden=false;$('integral-piece').hidden=false;$('piece-help').hidden=false;
   $('integral-title').textContent=s.title;$('integral-why').textContent=s.why;$('integral-watch').textContent=s.watch;
   $('integral-description').textContent=d.id==='displacement'?'속도 × 짧은 시간 = 작은 변위. 부호는 이동 방향입니다.':d.id==='volume'?'높이 × 작은 바닥 면적 = 작은 부피. 높이 아래의 공간을 더합니다.':d.id==='mass'?'밀도 × 작은 부피 = 작은 질량. 색은 밀도이며 높이가 아닙니다.':'면에 수직인 유속 × 작은 면적 = 그 면을 통과하는 유량.';
   $('integral-steps').innerHTML=d.steps.map((s,i)=>`<button type="button" data-integral-step="${i}" aria-current="${step===i?'step':'false'}" ${step===i?'disabled':''} aria-label="${i+1}단계: ${s.title}">${i+1}</button>`).join('');
   document.querySelectorAll('[data-integral-step]').forEach(b=>b.onclick=()=>{step=Number(b.dataset.integralStep);selected=-1;build();});
-  document.querySelectorAll('[data-integral-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.integralCase===d.id)));
+  document.querySelectorAll('button[data-integral-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.integralCase===d.id)));
   $('integral-previous').disabled=step===0;$('integral-next').disabled=step===3;
   $('flux-options').hidden=d.id!=='flux';document.querySelectorAll('[data-flux-angle]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.fluxAngle)===(orientation()?.degrees??0))));
   $('integral-formula').innerHTML=formula(d.id);$('integral-local').textContent=d.localFormula;
@@ -79,14 +90,35 @@ if(v){
   v.canvas.dataset.integralAnimating=String(Boolean(animation||rotation));Object.assign(v.canvas.dataset,{integralCase:d.id,integralStep:String(step),integralAngle:String(orientation()?.degrees??0)});
  }
  function showPiece(index){const d=data(),l=currentLevel();if(!l){$('integral-piece').textContent='다음 단계에서 작은 조각을 살펴보세요.';return;}const p=l.parts[index]||l.parts[0];$('integral-piece').textContent=`조각 ${index+1}: ${format(p.value)} ${d.valueUnit} × ${format(p.measure)} ${d.measureUnit} = ${format(p.contribution)} ${d.unit}`;}
- function play(){const d=data();animation=(d.id==='displacement'||step>0)&&!v.reduced()?{start:performance.now(),duration:step===3||step===0?1900:750}:null;drawnCount=-1;v.canvas.dataset.integralAnimating=String(Boolean(animation||rotation));v.render();}
- document.querySelectorAll('[data-integral-case]').forEach(b=>b.onclick=()=>{caseIndex=INTEGRATION_CASES.findIndex(d=>d.id===b.dataset.integralCase);step=0;angleIndex=0;selected=-1;build();});
+ function play(){const d=data();animation=(d.vectorLesson||d.id==='displacement'||step>0)&&!v.reduced()?{start:performance.now(),duration:d.vectorLesson?4000:step===3||step===0?1900:750}:null;drawnCount=-1;v.canvas.dataset.integralAnimating=String(Boolean(animation||rotation));v.render();}
+ document.querySelectorAll('button[data-integral-case]').forEach(b=>b.onclick=()=>{caseIndex=INTEGRATION_CASES.findIndex(d=>d.id===b.dataset.integralCase);step=0;angleIndex=0;selected=-1;build();});
  $('integral-previous').onclick=()=>{step=Math.max(0,step-1);selected=-1;build();};$('integral-next').onclick=()=>{step=Math.min(3,step+1);selected=-1;build();};$('integral-replay').onclick=play;
  document.querySelectorAll('[data-flux-angle]').forEach(b=>b.onclick=()=>{angleIndex=data().orientations.findIndex(o=>o.degrees===Number(b.dataset.fluxAngle));rotation={start:performance.now(),from:patch.quaternion.clone(),to:fluxQuaternion(orientation())};if(v.reduced()){patch.quaternion.copy(rotation.to);normalArrow.setDirection(vector(orientation().normal));rotation=null;}updateCopy();v.render();});
+ function updateVectorCopy(d,s){
+  $('integral-title').textContent=s.title;$('integral-description').textContent=d.title;
+  $('integral-why').textContent=s.why;$('integral-watch').textContent=s.watch;
+  $('integral-formula').textContent=d.formula;$('integral-local').textContent=d.local;
+  document.querySelector('.integral-stats').hidden=true;$('integral-piece').hidden=true;$('piece-help').hidden=true;
+  $('integral-sampling').textContent=d.result;$('integral-distance').hidden=true;$('flux-options').hidden=true;
+  $('integral-reference').href=d.source;
+  $('integral-steps').innerHTML=d.steps.map((s,i)=>`<button type="button" data-integral-step="${i}" ${i===step?'disabled':''} aria-current="${i===step?'step':'false'}" aria-label="${i+1}단계: ${s.title}">${i+1}</button>`).join('');
+  document.querySelectorAll('[data-integral-step]').forEach(b=>b.onclick=()=>{step=Number(b.dataset.integralStep);build();});
+  document.querySelectorAll('button[data-integral-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.integralCase===d.id)));
+  $('integral-previous').disabled=step===0;$('integral-next').disabled=step===3;
+  Object.assign(v.canvas.dataset,{integralCase:d.id,integralStep:String(step)});
+ }
+ $('symbol-buttons').innerHTML=Object.entries(SYMBOLS).map(([key,d])=>`<button type="button" data-symbol="${key}" aria-pressed="false">${d[0].split(' · ')[0]}</button>`).join('');
+ document.querySelectorAll('[data-symbol]').forEach(b=>b.onclick=()=>{
+  symbolKey=b.dataset.symbol;const d=SYMBOLS[symbolKey];caseIndex=INTEGRATION_CASES.findIndex(c=>c.id===d[2]);step=1;angleIndex=0;build();
+  element=mountElement(root,symbolKey);label(d[0],[0,2.9,0]);$('symbol-title').textContent=d[0];$('symbol-meaning').textContent=d[1];
+  document.querySelectorAll('[data-symbol]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  $('symbol-chapter').open=true;v.render();
+ });
  const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=[0,0];v.canvas.addEventListener('pointerdown',e=>{if(e.button===0)down=[e.clientX,e.clientY];});
  v.canvas.addEventListener('pointerup',e=>{if(e.button!==0||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6||!blocks||!currentLevel())return;const r=v.canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,v.camera);const hit=ray.intersectObject(blocks,false)[0];if(hit){selected=hit.instanceId;showPiece(selected);revealExplanation('integral-chapter','integral-piece');}});
  v.onFrame(time=>{
   const d=data(),t=animation?(v.reduced()?1:Math.min(1,Math.max(0,(time-animation.start)/animation.duration))):1;
+  if(vectorScene){vectorScene.frame(t);if(animation&&t===1)animation=null;v.canvas.dataset.integralAnimating=String(Boolean(animation));return Boolean(animation);}
   let count=blocks?.instanceMatrix.count||0;
   if(blocks){if(step===3)count=Math.floor(count*t);else if(animation&&step>0&&d.id!=='displacement'&&d.id!=='volume')count=Math.ceil(count*t);blocks.count=count;if(animation&&step<3&&(d.id==='displacement'||d.id==='volume'))blocks.scale.y=Math.max(.001,1-Math.pow(1-t,3));else blocks.scale.y=1;}
   if(d.id==='displacement'&&traveller){const progress=step===0||step===3?t:1,u=progress*(d.samples.length-1),i=Math.min(d.samples.length-2,Math.floor(u)),f=u-i,a=d.samples[i],b=d.samples[i+1];traveller.position.x=-3+(a.accumulated+(b.accumulated-a.accumulated)*f)*2.4;cursor.position.x=-4+(a.t+(b.t-a.t)*f)*2.6;}

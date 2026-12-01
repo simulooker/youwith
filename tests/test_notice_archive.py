@@ -38,10 +38,41 @@ class ArchiveTests(unittest.TestCase):
    self.assertEqual(len(r['notices']),2)
 
 class UndatedArchiveTests(unittest.TestCase):
- def test_recent_observation_does_not_make_an_unknown_publication_recent(self):
+ def test_unknown_publication_is_shown_with_review_flag_without_faking_date(self):
   with tempfile.TemporaryDirectory() as directory:
    root=Path(directory)
    result={'status':'partial','checkedAt':'2099-01-01','notices':[{'title':'AI 모집','url':'https://x/unknown','publishedAt':None}]}
    retain(root,{'id':'grow'},result,None,'2099-01-01')
-   self.assertEqual(result['notices'],[])
+   self.assertEqual(len(result['notices']),1)
+   self.assertTrue(result['notices'][0]['publicationCheckRequired'])
    self.assertIsNone(json.loads((root/'db/notice-archive/grow.json').read_text())[0]['publishedAt'])
+
+
+class ClosedObservationTests(unittest.TestCase):
+ def test_new_deadline_removes_previously_unknown_period(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory);source={'id':'software','collection':'public-board'}
+   old={'checkedAt':'2099-01-01','notices':[{'title':'AI 모집','url':'https://x/1','publishedAt':'2099-01-01','endsAt':None}]}
+   result={'checkedAt':'2099-01-10','status':'verified','notices':[{'title':'AI 모집','url':'https://x/1','publishedAt':'2099-01-01','endsAt':'2099-01-09'}]}
+   retain(root,source,result,old,'2099-01-10')
+   self.assertEqual(result['notices'],[])
+
+
+class ApiIdentityTests(unittest.TestCase):
+ def test_separate_notices_with_a_shared_application_url_survive(self):
+  with tempfile.TemporaryDirectory() as directory:
+   items=[{'title':'AI 모집','url':'https://example.org/form','providerId':'kstartup','externalId':str(i),'publishedAt':'2099-01-01'} for i in [1,2]]
+   result=retain(Path(directory),{'id':'other'},{'checkedAt':'2099-01-01','status':'verified','notices':items},None,'2099-01-01')
+   self.assertEqual(len(result['notices']),2)
+
+
+class CurrentUndatedApiTests(unittest.TestCase):
+ def test_verified_query_does_not_revive_undated_legacy_notices(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root=Path(directory)
+   old={'checkedAt':'2099-01-01','notices':[{'title':'AI 모집','url':'https://x/old','providerId':'mss','publishedAt':None,'lastSeenAt':'2099-01-01'}]}
+   result={'checkedAt':'2099-01-02','status':'verified','notices':[{'title':'AI 새 모집','url':'https://x/new','providerId':'kstartup','publishedAt':None}],
+       'apiProviders':[{'id':'mss','status':'verified','checkedAt':'2099-01-02'},{'id':'kstartup','status':'verified','checkedAt':'2099-01-02'}]}
+   retain(root,{'id':'other'},result,old,'2099-01-02')
+   self.assertEqual([i['url'] for i in result['notices']],['https://x/new'])
+   self.assertTrue(result['notices'][0]['publicationCheckRequired'])

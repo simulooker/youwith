@@ -1,5 +1,5 @@
-// Coordinates are in the supplied 1197×941 image, not a redesigned circuit.
-export const REFERENCE={x:50,y:104,width:1065,height:832,image:'datapath-reference.png'};
+// Layout coordinates follow the supplied diagram; rendered as editable SVG geometry.
+export const REFERENCE={x:50,y:104,width:1065,height:832};
 export const NODES=[
  ['pc',73,504,37,118,'PC'],['imem',140,540,113,196,'Instruction memory'],
  ['plus4',183,149,64,152,'PC + 4 Add'],['jumpShift',389,120,64,84,'Jump Shift left 2'],

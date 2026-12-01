@@ -50,9 +50,9 @@ test('control table has exactly eight groups with a single two-bit ALUOp; relate
   for(let i=0;i<6;i++)assert.ok(stepRows(e,i).every(row=>row.length===2&&String(row[1]).length));
  }
 });
-test('original-image overlay includes all register and memory port meanings and distinct source-correct enable wires',async()=>{
+test('editable SVG circuit includes all register and memory port meanings and distinct source-correct enable wires',async()=>{
  const {ROUTES,REFERENCE}=await import('../frontend/tech/datapath-reference.js'),{PORT_MEANINGS}=await import('../frontend/tech/datapath-guidance.js');
- assert.equal(REFERENCE.image,'datapath-reference.png');assert.deepEqual(ROUTES.fetch,[[110,563],[140,563]]);
+ assert.equal(REFERENCE.image,undefined);assert.deepEqual(ROUTES.fetch,[[110,563],[140,563]]);
  assert.deepEqual(ROUTES.ctrlMemRead.at(-1),[943,789]);assert.deepEqual(ROUTES.ctrlMemWrite.at(-1),[943,595]);
  assert.deepEqual(PORT_MEANINGS.regs.map(([p])=>p),['Read register 1','Read register 2','Write register','Write data','Read data 1','Read data 2']);
  assert.deepEqual(PORT_MEANINGS.mem.map(([p])=>p),['Address','Write data','Read data']);

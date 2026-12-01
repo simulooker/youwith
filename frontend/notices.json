@@ -1,5 +1,9 @@
 {
-  "checkedAt": "2026-11-17T03:12:41+09:00",
+  "checkedAt": "2026-11-23T16:17:02+09:00",
+  "publicationWindow": {
+    "months": 2,
+    "unknownPublication": "show-with-review-label"
+  },
   "schedule": "매일 09:00 · 한국 시간",
   "sources": [
     {
@@ -53,7 +57,8 @@
       "name": "차세대통신사업단",
       "url": "https://jnu.nccoss.kr/www/notice/",
       "kind": "통신·캡스톤·지원",
-      "checkedAt": "2026-11-17T03:09:34+09:00",
+      "collectionScope": "public-board",
+      "checkedAt": "2026-11-23T15:41:54+09:00",
       "notices": [
         {
           "title": "2026년 한국전자통신연구원(ETRI) 견학 (★선착순 모집★)",
@@ -66,31 +71,17 @@
           "status": "open",
           "startsAt": null,
           "firstSeenAt": "2026-11-17T03:09:34+09:00",
-          "lastSeenAt": "2026-11-17T03:09:34+09:00"
-        },
-        {
-          "title": "2026학년도 2학기 캡스톤디자인 WE-Meet 프로젝트 과제 신청 결과 안내",
-          "url": "https://jnu.nccoss.kr/www/notice/view/383",
-          "publishedAt": "2026-09-22",
-          "dateNote": "모집기간 확인 필요",
-          "category": "모집·프로그램",
-          "loginRequired": false,
-          "status": "unknown",
-          "startsAt": null,
-          "endsAt": null,
-          "firstSeenAt": "2026-11-17T03:09:34+09:00",
-          "lastSeenAt": "2026-11-17T03:09:34+09:00"
+          "lastSeenAt": "2026-11-23T15:41:54+09:00"
         }
       ],
       "status": "verified",
       "note": "",
       "method": "공개 게시판",
-      "coverage": "공개 목록 1페이지 · 공지 15건 확인",
+      "coverage": "공개 목록 3페이지 · 공지 30건 확인",
       "errors": [],
-      "scannedCount": 15,
-      "pageCount": 1,
-      "archivedCount": 5,
-      "collectionScope": "public-board"
+      "scannedCount": 30,
+      "pageCount": 3,
+      "archivedCount": 7
     },
     {
       "id": "aicoss",
@@ -146,7 +137,8 @@
       "name": "반도체특성화사업단",
       "url": "https://www.juice-semi.kr/jnu/main/?menu=63",
       "kind": "반도체·장학·프로젝트",
-      "checkedAt": "2026-11-17T03:09:43+09:00",
+      "collectionScope": "public-board",
+      "checkedAt": "2026-11-23T15:41:54+09:00",
       "notices": [
         {
           "title": "2026 장비교육 일정안내",
@@ -159,65 +151,39 @@
           "startsAt": null,
           "endsAt": null,
           "firstSeenAt": "2026-11-17T03:09:43+09:00",
-          "lastSeenAt": "2026-11-17T03:09:43+09:00"
+          "lastSeenAt": "2026-11-23T15:41:54+09:00"
+        },
+        {
+          "title": "반도체 소자 공정·분석 학부연구생 모집 (2~4학년)",
+          "url": "https://www.juice-semi.kr/jnu/main/?menu=63&mode=view&no=184",
+          "publishedAt": "2026-11-23",
+          "dateNote": "모집기간 확인 필요",
+          "category": "모집·프로그램",
+          "loginRequired": false,
+          "status": "unknown",
+          "startsAt": null,
+          "endsAt": null,
+          "firstSeenAt": "2026-11-23T15:38:50+09:00",
+          "lastSeenAt": "2026-11-23T15:41:54+09:00"
         }
       ],
       "status": "verified",
       "note": "",
       "method": "공개 게시판",
-      "coverage": "공개 목록 1페이지 · 공지 20건 확인",
+      "coverage": "공개 목록 2페이지 · 공지 40건 확인",
       "errors": [],
-      "scannedCount": 20,
-      "pageCount": 1,
-      "archivedCount": 8,
-      "collectionScope": "public-board"
+      "scannedCount": 40,
+      "pageCount": 2,
+      "archivedCount": 10
     },
     {
       "id": "software",
       "name": "소프트웨어중심대학사업단",
       "url": "https://sojoong.kr/notice/notice-board/",
       "kind": "SW·교육·인턴십",
-      "checkedAt": "2026-11-17T03:09:52+09:00",
+      "collectionScope": "public-board",
+      "checkedAt": "2026-11-23T15:43:56+09:00",
       "notices": [
-        {
-          "title": "[공지] 제11회 SW프로그래밍 경진대회(호남·제주) 수상자 발표",
-          "url": "https://sojoong.kr/notice/notice-board/?uid=1078&mod=document",
-          "dateNote": "모집기간 확인 필요",
-          "category": "대회·공모전",
-          "loginRequired": false,
-          "status": "unknown",
-          "publishedAt": "2026-11-16",
-          "startsAt": null,
-          "endsAt": null,
-          "firstSeenAt": "2026-11-17T03:09:52+09:00",
-          "lastSeenAt": "2026-11-17T03:09:52+09:00"
-        },
-        {
-          "title": "[학생모집] (해외취업박람회) 2026 전남광주 글로벌 커리어 박람회 참여 신청 안내 ( ~ 11월 17일 18:00까지 )",
-          "url": "https://sojoong.kr/notice/notice-board/?uid=1063&mod=document",
-          "dateNote": "모집기간 확인 필요",
-          "category": "모집·프로그램",
-          "loginRequired": false,
-          "status": "unknown",
-          "publishedAt": "2026-11-13",
-          "startsAt": null,
-          "endsAt": null,
-          "firstSeenAt": "2026-11-17T03:09:52+09:00",
-          "lastSeenAt": "2026-11-17T03:09:52+09:00"
-        },
-        {
-          "title": "[모집공고] SW중심대학사업단 2026년 동계 계절학기 인턴십(현장실습) 학생 모집",
-          "url": "https://sojoong.kr/notice/notice-board/?uid=1059&mod=document",
-          "dateNote": "모집기간 확인 필요",
-          "category": "인턴·취업",
-          "loginRequired": false,
-          "status": "unknown",
-          "publishedAt": "2026-11-08",
-          "startsAt": null,
-          "endsAt": null,
-          "firstSeenAt": "2026-11-17T03:09:52+09:00",
-          "lastSeenAt": "2026-11-17T03:09:52+09:00"
-        },
         {
           "title": "<인공지능부트캠프사업단-2026학년도 동계 교육과정 참가자 모집>",
           "url": "https://sojoong.kr/notice/notice-board/?uid=1058&mod=document",
@@ -229,44 +195,30 @@
           "startsAt": null,
           "endsAt": null,
           "firstSeenAt": "2026-11-17T03:09:52+09:00",
-          "lastSeenAt": "2026-11-17T03:09:52+09:00"
+          "lastSeenAt": "2026-11-23T15:43:56+09:00"
         },
         {
-          "title": "제11회 SW프로그래밍 경진대회 사전 설명회 링크 안내(11/5 17:00)",
-          "url": "https://sojoong.kr/notice/notice-board/?uid=1055&mod=document",
+          "title": "[공지] 2026 SW프로그래밍 경진대회 시상식 및 제3차 SW기업Day 행사 안내",
+          "url": "https://sojoong.kr/notice/notice-board/?uid=1079&mod=document",
+          "publishedAt": "2026-11-18",
           "dateNote": "모집기간 확인 필요",
           "category": "대회·공모전",
           "loginRequired": false,
           "status": "unknown",
-          "publishedAt": "2026-11-04",
           "startsAt": null,
           "endsAt": null,
-          "firstSeenAt": "2026-11-17T03:09:52+09:00",
-          "lastSeenAt": "2026-11-17T03:09:52+09:00"
-        },
-        {
-          "title": "[홍보] 제11회 SW프로그래밍 경진대회(호남·제주권) 참가자 모집(~ 11. 4.(수)까지)",
-          "url": "https://sojoong.kr/notice/notice-board/?uid=1044&mod=document",
-          "dateNote": "모집기간 확인 필요",
-          "category": "대회·공모전",
-          "loginRequired": false,
-          "status": "unknown",
-          "publishedAt": "2026-10-06",
-          "startsAt": null,
-          "endsAt": null,
-          "firstSeenAt": "2026-11-17T03:09:52+09:00",
-          "lastSeenAt": "2026-11-17T03:09:52+09:00"
+          "firstSeenAt": "2026-11-23T15:38:50+09:00",
+          "lastSeenAt": "2026-11-23T15:43:56+09:00"
         }
       ],
       "status": "verified",
       "note": "",
       "method": "공개 게시판",
-      "coverage": "공개 목록 20페이지 · 공지 197건 확인 · 탐색 상한 도달",
+      "coverage": "공개 목록 3페이지 · 공지 26건 확인",
       "errors": [],
-      "scannedCount": 197,
-      "pageCount": 20,
-      "archivedCount": 76,
-      "collectionScope": "public-board"
+      "scannedCount": 26,
+      "pageCount": 3,
+      "archivedCount": 81
     },
     {
       "id": "icee",
@@ -323,8 +275,376 @@
       "collectionScope": "official-api",
       "method": "공식 API",
       "status": "verified",
-      "checkedAt": "2026-11-17T03:12:41+09:00",
+      "checkedAt": "2026-11-23T16:17:02+09:00",
       "notices": [
+        {
+          "title": "2027년 상반기 「IBK창공(創工) 서울대캠프」 모집 공고",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179814",
+          "startsAt": "2026-11-16",
+          "endsAt": "2026-12-10",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179814",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "프로그램 참여자 모집",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179806",
+          "startsAt": "2026-11-13",
+          "endsAt": "2026-12-09",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179806",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "2026년 IP거래 네트워크(IP-LINK)(원자력·조선·해양수산) 참가기업 모집",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179787",
+          "startsAt": "2026-11-12",
+          "endsAt": "2026-11-25",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179787",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "2026년 기업공개(IPO) 상장지원 인사이트데이 참가자 모집(~11.23)",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179778",
+          "startsAt": "2026-11-10",
+          "endsAt": "2026-11-23",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179778",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "2026 여성벤처활성화사업 「여성벤처&스타트업 혁신성장 포럼」참여자 모집",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179775",
+          "startsAt": "2026-11-11",
+          "endsAt": "2026-11-26",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179775",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "2026 전북콘텐츠코리아랩 AI 활용 콘텐츠(캐릭터) 아이디어 발굴 캠프",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179772",
+          "startsAt": "2026-11-10",
+          "endsAt": "2026-11-23",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179772",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "2027년 1인 창조기업 지원센터 상반기 신규 입주기업 1차 모집 공고",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179748",
+          "startsAt": "2026-11-06",
+          "endsAt": "2026-12-04",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179748",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "제9회 원주권 스타트업 커뮤니티 데이 참가자 모집",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179727",
+          "startsAt": "2026-11-05",
+          "endsAt": "2026-11-23",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179727",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "[무료 세미나] 글로벌 진출 초기 챙겨야 할 GEO 전략",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179711",
+          "startsAt": "2026-11-03",
+          "endsAt": "2026-11-30",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179711",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "2026년 인공지능산업융합사업단「AI 창업동」 입주기업 모집 공고",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179710",
+          "startsAt": "2026-11-03",
+          "endsAt": "2026-11-23",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179710",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "[무료 AI 역량강화 교육] 생성형 AI 기반 무역 금융 리스크 최적화 과정(선착순 모집)",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179631",
+          "startsAt": "2026-10-27",
+          "endsAt": "2026-11-27",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "교육·체험",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179631",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "글로벌 행사 운영 지원을 위한「아네스노트」컨퍼런스·강의 통역 이용권 지원(11월)",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179618",
+          "startsAt": "2026-10-26",
+          "endsAt": "2026-12-31",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "교육·체험",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179618",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "해외진출 기업 대상 AI 통역 서비스 「아네스노트」미팅 통역 이용권 지원 (11월)",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179617",
+          "startsAt": "2026-10-26",
+          "endsAt": "2026-11-30",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179617",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "[무료제공] ICT 규제샌드박스 AI 기반 규제확인 서비스",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179267",
+          "startsAt": "2026-09-15",
+          "endsAt": "2026-12-21",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179267",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "한동 알럼나이 파운더스 - 한동대 출신 창업가를 찾습니다!",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178850",
+          "startsAt": "2026-08-10",
+          "endsAt": "2026-12-31",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "178850",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "[정부지원] 2026년 중소기업 AI 역량 강화 및 실무 자동화 교육생 모집 (인재키움 프리미엄)",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178023",
+          "startsAt": "2026-06-08",
+          "endsAt": "2026-12-31",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "교육·체험",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "178023",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "[방송미디어통신위원회, 한국인터넷진흥원]2026 위치정보 맞춤형 컨설팅 참여기업 모집(상시)",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177864",
+          "startsAt": "2026-05-11",
+          "endsAt": "2026-11-30",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "177864",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "2026년 구미시 스타트업 제작센터 참여기업 모집",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177152",
+          "startsAt": "2026-04-13",
+          "endsAt": "2026-11-27",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "177152",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "2026년 보건의료빅데이터 창업 인큐베이팅 랩 모집 공고",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177072",
+          "startsAt": "2026-04-06",
+          "endsAt": "2026-12-31",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "177072",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "2026년 부산AI실증지원센터 고성능 컴퓨터 이용 지원사업 모집 공고",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176563",
+          "startsAt": "2026-03-06",
+          "endsAt": "2026-12-31",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "지원·장학",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "176563",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "『글로벌 교류·투자유치 지원사업』2026년 자율형 프로그램 참가 기업 모집 정정 공고",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176497",
+          "startsAt": "2026-07-15",
+          "endsAt": "2026-12-31",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "지원·장학",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "176497",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "2026년 3D프린팅 전문기술 활용지원 사업",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176442",
+          "startsAt": "2026-01-01",
+          "endsAt": "2026-12-31",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "176442",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "[2026 창업지원사업 통합공고 요약본, 챗봇 제공] 지원사업 준비를 AI와 함께 하는 방법",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=175817",
+          "startsAt": "2026-02-08",
+          "endsAt": "2027-02-07",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "지원·장학",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "175817",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-17T03:12:41+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
         {
           "title": "2027년도 과학기술정보통신부 기초연구사업(개인연구) 1차 신규과제 공모",
           "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=311&mPid=121&bbsSeqNo=100&nttSeqNo=3186911",
@@ -337,47 +657,303 @@
           "startsAt": null,
           "endsAt": null,
           "firstSeenAt": "2026-11-17T03:12:41+09:00",
-          "lastSeenAt": "2026-11-17T03:12:41+09:00"
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": false
+        },
+        {
+          "title": "2027년 상반기「IBK창공(創工) UNIST캠프」모집 공고",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179834",
+          "startsAt": "2026-11-16",
+          "endsAt": "2026-12-10",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179834",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-23T15:59:26+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "Startup OI Osaka #Beauty & Wellness Tech",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179833",
+          "startsAt": "2026-11-17",
+          "endsAt": "2026-12-07",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179833",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-23T15:59:26+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "2026년 위치정보 보호조치 교육 (8차)",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179830",
+          "startsAt": "2026-11-17",
+          "endsAt": "2026-12-02",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "교육·체험",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179830",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-23T15:59:26+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "소버린 AX 얼라이언스 참여 스타트업 모집",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179825",
+          "startsAt": "2026-11-17",
+          "endsAt": "2026-12-16",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179825",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-23T15:59:26+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "2027년 「송파ICT청년창업지원센터」 입주 모집 공고",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179824",
+          "startsAt": "2026-11-13",
+          "endsAt": "2026-12-13",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179824",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-23T15:59:26+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "앤틀러 이노베이션 포럼 : Breakthrough & Scale",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179816",
+          "startsAt": "2026-11-16",
+          "endsAt": "2026-12-11",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "179816",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-23T15:59:26+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "2026년 ICT혁신센터 입주기업 모집공고(상시)",
+          "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177493",
+          "startsAt": "2026-05-04",
+          "endsAt": "2027-12-31",
+          "dateEvidence": "공식 API의 신청기간",
+          "category": "모집·프로그램",
+          "status": "open",
+          "providerId": "kstartup",
+          "providerName": "K-Startup",
+          "externalId": "177493",
+          "publishedAt": null,
+          "firstSeenAt": "2026-11-23T15:59:26+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": true
+        },
+        {
+          "title": "2026년도 공급망안정화 선도사업자 제2차 선정계획 공고",
+          "url": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=311&mPid=121&bbsSeqNo=100&nttSeqNo=3186896",
+          "dateNote": "모집기간 확인 필요",
+          "category": "모집·프로그램",
+          "status": "unknown",
+          "providerId": "msit",
+          "providerName": "과기정통부",
+          "publishedAt": "2026-10-15",
+          "startsAt": null,
+          "endsAt": null,
+          "firstSeenAt": "2026-11-23T16:17:02+09:00",
+          "lastSeenAt": "2026-11-23T16:17:02+09:00",
+          "publicationCheckRequired": false
         }
       ],
       "errors": [],
-      "coverage": "공식 API 3/3곳 갱신 · 확인 4435건",
+      "coverage": "공식 API 3/3곳 갱신 · 확인 239건",
       "note": "",
       "apiProviders": [
         {
           "id": "kstartup",
           "name": "K-Startup",
           "status": "verified",
-          "pageCount": 5,
-          "scannedCount": 205,
-          "checkedAt": "2026-11-17T03:12:41+09:00",
-          "totalCount": 205
+          "pageCount": 4,
+          "scannedCount": 174,
+          "checkedAt": "2026-11-23T16:17:02+09:00",
+          "filterCounts": {
+            "unrelated-or-result": 144,
+            "accepted": 30,
+            "publication-day-missing": 30
+          },
+          "totalCount": 174,
+          "responseFields": [
+            "aply_excl_trgt_ctnt",
+            "aply_mthd_eml_rcpt_istc",
+            "aply_mthd_etc_istc",
+            "aply_mthd_fax_rcpt_istc",
+            "aply_mthd_onli_rcpt_istc",
+            "aply_mthd_pssr_rcpt_istc",
+            "aply_mthd_vst_rcpt_istc",
+            "aply_trgt",
+            "aply_trgt_ctnt",
+            "biz_aply_url",
+            "biz_enyy",
+            "biz_gdnc_url",
+            "biz_pbanc_nm",
+            "biz_prch_dprt_nm",
+            "biz_trgt_age",
+            "detl_pg_url",
+            "eval_method",
+            "intg_pbanc_biz_nm",
+            "intg_pbanc_yn",
+            "pbanc_ctnt",
+            "pbanc_ntrp_nm",
+            "pbanc_rcpt_bgng_dt",
+            "pbanc_rcpt_end_dt",
+            "pbanc_sn",
+            "prch_cnpl_no",
+            "prfn_matr",
+            "rcrt_prgs_yn",
+            "sprv_inst",
+            "support_ctnt",
+            "supt_biz_clsfc",
+            "supt_regin"
+          ],
+          "sampleDates": [
+            {
+              "title": "2027년 상반기 경기도여성창업보육센터 입주기업 모집 공고",
+              "dates": {
+                "pbanc_rcpt_bgng_dt": "2026-11-18",
+                "pbanc_rcpt_end_dt": "2026-12-04"
+              }
+            },
+            {
+              "title": "대전 팁스타운 26년 제3차 팁스아카데미 : 스타트업의 새로운 기회, 오픈이노베이션",
+              "dates": {
+                "pbanc_rcpt_bgng_dt": "2026-11-18",
+                "pbanc_rcpt_end_dt": "2026-11-24"
+              }
+            },
+            {
+              "title": "예비, 초기 창업자가 반드시 알아야 할 스타트업 마케팅 방법론 - 제11차 DDM 벤처스타트업 아카데미",
+              "dates": {
+                "pbanc_rcpt_bgng_dt": "2026-11-18",
+                "pbanc_rcpt_end_dt": "2026-11-27"
+              }
+            }
+          ]
         },
         {
           "id": "mss",
           "name": "중소벤처기업부",
           "status": "verified",
-          "pageCount": 45,
-          "scannedCount": 2230,
-          "checkedAt": "2026-11-17T03:12:41+09:00",
-          "totalCount": 2228
+          "pageCount": 1,
+          "scannedCount": 25,
+          "checkedAt": "2026-11-23T16:17:02+09:00",
+          "filterCounts": {
+            "unrelated-or-result": 25
+          },
+          "totalCount": 25,
+          "responseFields": [
+            "applicationEndDate",
+            "applicationStartDate",
+            "dataContents",
+            "fileName",
+            "fileUrl",
+            "itemId",
+            "title",
+            "viewUrl",
+            "writerEmail",
+            "writerName",
+            "writerPhone",
+            "writerPosition"
+          ],
+          "sampleDates": [
+            {
+              "title": "2027년 서울 창신 의류제조 공동인프라 운영기관 모집공고",
+              "dates": {
+                "applicationStartDate": "2026-11-12",
+                "applicationEndDate": "2026-11-27"
+              }
+            },
+            {
+              "title": "2026년 1인 창조기업 지원센터‧중장년 기술창업센터 신규 주관기관 모집 수정 공고",
+              "dates": {}
+            },
+            {
+              "title": "2026년 1인 창조기업 지원센터‧중장년 기술창업센터 신규 주관기관 모집 공고",
+              "dates": {
+                "applicationStartDate": "2026-11-03",
+                "applicationEndDate": "2026-11-13"
+              }
+            }
+          ]
         },
         {
           "id": "msit",
           "name": "과기정통부",
           "status": "verified",
-          "pageCount": 200,
-          "scannedCount": 2000,
-          "checkedAt": "2026-11-17T03:12:41+09:00",
+          "pageCount": 4,
+          "scannedCount": 40,
+          "checkedAt": "2026-11-23T16:17:02+09:00",
+          "filterCounts": {
+            "unrelated-or-result": 36,
+            "accepted": 2,
+            "outside-publication-window": 2
+          },
           "totalCount": 4283,
-          "limitReached": true
+          "responseFields": [
+            "deptName",
+            "files",
+            "managerName",
+            "managerTel",
+            "pressDt",
+            "subject",
+            "viewUrl"
+          ],
+          "sampleDates": [
+            {
+              "title": "연구보안 전담기관 지정계획 재공고",
+              "dates": {
+                "pressDt": "2026-11-13"
+              }
+            },
+            {
+              "title": "2026년도 제5차 과학기술분야 연구기획과제 공모",
+              "dates": {
+                "pressDt": "2026-11-13"
+              }
+            },
+            {
+              "title": "2026년도 연구실 안전 유공자 선정 결과 공고",
+              "dates": {
+                "pressDt": "2026-11-10"
+              }
+            }
+          ],
+          "stopReason": "publication-window-covered"
         }
       ],
-      "archivedCount": 604
+      "archivedCount": 612
     }
-  ],
-  "publicationWindow": {
-    "months": 2,
-    "unknownPublication": "hidden"
-  }
+  ]
 }

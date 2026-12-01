@@ -1,6 +1,7 @@
 import {createViewer} from './lab-viewer.js?v=6';
 import {example,lesson,snapshot,instructionFields,STAGES,REGISTER_NAMES,hex} from './datapath-state.js?v=3';
-import {REFERENCE,NODES,ROUTES} from './datapath-reference.js?v=1';
+import {REFERENCE,NODES,ROUTES} from './datapath-reference.js?v=2';
+import {drawCircuit} from './datapath-drawing.js?v=1';
 import {CONTROL_ROWS,pathGroups,stepRows,fieldRows,PORT_MEANINGS} from './datapath-guidance.js?v=1';
 import {revealExplanation} from './lab-interface.js?v=1';
 
@@ -12,11 +13,7 @@ let pose={scale:.7,x:0,y:0},down=null,drag=null;
 const paths=new Map(),units=new Map(),packets=[];
 function element(name,attrs={},parent=svg){const n=document.createElementNS(NS,name);for(const [k,val] of Object.entries(attrs))n.setAttribute(k,String(val));parent.append(n);return n;}
 function facts(target,rows){const dl=$(target);dl.replaceChildren();for(const [key,value] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=String(value);dl.append(dt,dd);}}
-const defs=element('defs'),contrast=element('filter',{id:'reference-contrast','color-interpolation-filters':'sRGB'},defs),transfer=element('feComponentTransfer',{},contrast);
-for(const name of ['R','G','B'])element('feFunc'+name,{type:'gamma',amplitude:1,exponent:1.7,offset:0},transfer);
-element('image',{href:REFERENCE.image,x:0,y:0,width:1197,height:941,filter:'url(#reference-contrast)','aria-hidden':'true'});
-// The slide's footer badge is outside the circuit.
-element('rect',{x:50,y:911,width:178,height:30,fill:'#fff','aria-hidden':'true','pointer-events':'none'});
+drawCircuit(element);
 const routeLayer=element('g',{'aria-hidden':'true'}),packetLayer=element('g',{'aria-hidden':'true'});
 for(const [id,points] of Object.entries(ROUTES)){
  const p=element('path',{d:points.map(([x,y],i)=>`${i?'L':'M'}${x},${y}`).join(' '),class:'route','data-route':id,visibility:'hidden'},routeLayer);paths.set(id,p);

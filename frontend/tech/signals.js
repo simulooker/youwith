@@ -1,12 +1,14 @@
+import {mountDomains,NOTATION,notationMarkup} from './signal-domains.js?v=1';
 import {THREE,createViewer,solid} from './lab-viewer.js?v=6';
 import {COMPONENTS} from './signal-components.js?v=1';
-import {signalFormula} from './signal-formulas.js?v=2';
-import {componentFormula,sumFormula} from './component-formulas.js?v=2';
+import {signalFormula} from './signal-formulas.js?v=3';
+import {componentFormula,sumFormula} from './component-formulas.js?v=3';
 import {writeSignalPositions,signalButtonState} from './signal-motion.js?v=1';
 import {revealExplanation} from './lab-interface.js?v=1';
 
 const v=createViewer({cameraPosition:[0,2.8,28],target:[0,0,0]});
 if(v){
+ let domainMode=true;const domains=mountDomains(document.getElementById('signal-domains'));
  const $=id=>document.getElementById(id),colors=[0x73dedb,0xc5a2ff,0xf4c874,0xf29cbc],gold=new THREE.Color(0xf1ce86),muted=new THREE.Color(0x536777);
  const descriptions={
   fs:['FS · 주기 연속 신호의 푸리에 급수','쪼개서 계수를 찾고, 더해서 복원합니다.','반복 파형의 주파수 구성을 볼 때 씁니다.'],
@@ -14,7 +16,7 @@ if(v){
   dtfs:['DTFS · 주기 이산 신호의 푸리에 급수','쪼개서 계수를 찾고, 더해서 복원합니다.','반복 수열의 주파수 구성을 볼 때 씁니다.'],
   dtft:['DTFT · 이산 신호의 푸리에 변환','쪼개서 성분을 찾고, 적분해 복원합니다.','표본 신호의 주파수 특성을 볼 때 씁니다.']
  };
- let family=COMPONENTS.findIndex(d=>d.id==='fs'),spread=0,animation=null,pending=null,selected=-1,root=null,views=[],labels=[],mergedLabel,drawnSpread=NaN,drawnSelected=-1;
+ let family=COMPONENTS.findIndex(d=>d.id==='dtft'),spread=0,animation=null,pending=null,selected=-1,root=null,views=[],labels=[],mergedLabel,drawnSpread=NaN,drawnSelected=-1;
  const halfWidth=5.6,amplitude=1.25;
  function xyz(d,values){const a=new Float32Array(values.length*3),range=d.time.at(-1)-d.time[0];for(let i=0;i<values.length;i++){a[i*3]=-halfWidth+(d.time[i]-d.time[0])/range*halfWidth*2;a[i*3+1]=values[i]*amplitude;}return a;}
  function axis(color){const geometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-halfWidth,0,0),new THREE.Vector3(halfWidth,0,0)]);const object=new THREE.Line(geometry,new THREE.LineBasicMaterial({color,transparent:true,opacity:.3}));root.add(object);return object;}
@@ -38,14 +40,16 @@ if(v){
  }
  function updateCopy(){
   const d=COMPONENTS[family],target=animation?.to,split=target===1||(target===undefined&&spread===1),state=signalButtonState(spread,target??null);
-  $('signal-description').innerHTML=descriptions[d.id].map(line=>`<span>${line}</span>`).join('');
-  $('signal-state').textContent=animation?(target===1?'파형을 주파수 성분으로 나누는 중':'성분을 한 파형으로 결합하는 중'):spread===1?'주파수별 성분':d.exact?'합쳐진 원래 신호':'합쳐진 신호 · 유한 대역 근사';
+  domains.update(d,split);const names=NOTATION[d.id];
+  $('signal-split').innerHTML=notationMarkup(names[0]+' → '+names[1]);$('signal-join').innerHTML=notationMarkup(names[1]+' → '+names[0]);
+  $('signal-description').textContent=d.id==='dtft'?'시간의 n은 정수, 주파수의 ω는 실수입니다. 아래 슬라이더로 눈금 사이 주파수도 확인해보세요.':d.id==='fs'?'연속 시간 x(t)의 주기 파형을 정수 k에 놓인 X[k]로 표현합니다.':d.id==='ft'?'연속 시간 x(t)를 연속 주파수 X(jω)로 표현합니다.': '정수 n에 놓인 주기 수열을 정수 k에 놓인 주기 계수 X[k]로 표현합니다.';
+  $('signal-state').textContent=domainMode?(split?'주파수 영역 강조 · 시간 그래프와 함께 비교':'시간 영역 강조 · 주파수 그래프와 함께 비교'):animation?(target===1?'파형을 주파수 성분으로 나누는 중':'성분을 한 파형으로 결합하는 중'):spread===1?'주파수별 성분':d.exact?'합쳐진 원래 신호':'합쳐진 신호 · 유한 대역 근사';
   $('signal-split').disabled=state.splitDisabled;$('signal-join').disabled=state.joinDisabled;$('signal-actions').setAttribute('aria-busy',String(Boolean(animation)));
   document.querySelectorAll('[data-signal-family]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.signalFamily===d.id)));
   $('analysis-row').dataset.active=String(split);$('synthesis-row').dataset.active=String(!split);
   $('signal-example').textContent=`${d.probe.label}: ${d.probe.values.map((x,i)=>(x<0?'− ':i?'+ ':'')+Math.abs(x).toFixed(4)).join(' ')} = ${d.probe.sum.toFixed(4)}`;
   $('signal-analysis-formula').innerHTML=signalFormula(d.id,false);$('signal-formula').innerHTML=signalFormula(d.id,true);$('signal-sum-equation').innerHTML=sumFormula(d);
-  $('formula-symbols').textContent=d.id==='fs'?'ω₀ = 2π/T₀ · T₀는 한 주기, cₖ는 k번째 계수입니다.':d.id==='dtfs'?'N은 한 주기의 표본 수, cₖ는 k번째 계수입니다.':d.id==='ft'?'화면은 ±6π 대역의 근사입니다. 연속 주파수를 네 구간으로 묶었습니다.':'주파수 한 주기 −π…π를 네 구간으로 묶었습니다.';
+  $('formula-symbols').textContent=d.id==='fs'?'ω₀ = 2π/T₀ · T₀는 한 주기, X[k]는 k번째 계수입니다.':d.id==='dtfs'?'N은 한 주기의 표본 수, X[k]는 k번째 계수입니다.':d.id==='ft'?'ω는 각주파수 [rad/s], j는 허수 단위입니다. 그래프는 복소수 X(jω)의 크기를 표시합니다.':'ω는 디지털 각주파수 [rad/sample]입니다. 그래프는 복소수 스펙트럼의 크기를, 슬라이더는 실수·허수 값을 표시합니다.';
   $('formula-meaning').textContent=d.parts[0].kind==='band'?'각 곡선은 주파수 한 개가 아니라 연속 주파수 구간의 기여입니다. 구간별 적분을 더하면 전체 적분이 됩니다.':'각 실수 파형은 양·음 주파수의 켤레 성분을 묶은 것입니다. 같은 시간의 값을 더하면 전체 신호가 됩니다.';
   Object.assign(v.canvas.dataset,{signalFamily:d.id,signalLayout:animation?(target===1?'splitting':'joining'):spread===1?'split':'joined',animationRunning:String(Boolean(animation)),signalOperation:split?'analysis':'synthesis'});
  }
@@ -55,14 +59,14 @@ if(v){
   for(const label of labels)label.element.remove();for(let i=v.labels.length-1;i>=0;i--)if(labels.includes(v.labels[i]))v.labels.splice(i,1);
   labels=[];views=[];root=new THREE.Group();v.scene.add(root);drawnSpread=NaN;
   const d=COMPONENTS[family],merged=xyz(d,d.sum),mergedTop=Math.max(...d.sum)*amplitude;
-  mergedLabel=v.label(d.exact?'원래 신호':'근사 신호',[-7.2,mergedTop+.6,0]);mergedLabel.element.classList.add('component-label','merged-label');mergedLabel.width=mergedLabel.element.offsetWidth;labels.push(mergedLabel);
+  mergedLabel=v.label(d.discrete?'x[n] · 시간 영역':'x(t) · 시간 영역',[-7.2,mergedTop+.6,0]);mergedLabel.element.classList.add('component-label','merged-label');mergedLabel.width=mergedLabel.element.offsetWidth;labels.push(mergedLabel);
   d.parts.forEach((p,i)=>{
    const positions=new Float32Array(merged),component=xyz(d,p.values),view=wave(positions,d.discrete,colors[i],i),offset=(d.parts.length/2-.5-i)*(d.parts.length===2?4.2:2.8),depth=(i-(d.parts.length-1)/2)*.4;
    const baseline=axis(0x7895a8),dot=solid(root,new THREE.SphereGeometry(.07,8,6),colors[i],[0,0,0],{emissive:colors[i],emissiveIntensity:.25});
    const label=v.label((p.kind==='band'?'대역 ':'성분 ')+(i+1),[-7.2,0,0]);label.element.classList.add('component-label');label.element.style.borderColor='#'+colors[i].toString(16);label.element.setAttribute('role','button');label.element.tabIndex=0;label.element.onclick=()=>select(i);label.element.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i);}};label.width=label.element.offsetWidth;labels.push(label);
    views.push({...view,component,merged,color:new THREE.Color(colors[i]),offset,depth,axis:baseline,dot,label,top:Math.max(...p.values)*amplitude,mergedTop});
   });
-  $('component-formulas').innerHTML=d.parts.map((p,i)=>`<section id="component-${i}" class="component-entry"><button type="button" data-component="${i}" aria-pressed="false"><i style="background:#${colors[i].toString(16)}"></i><span>${p.label}</span></button><div class="signal-formula">${componentFormula(d,p,i)}</div><p>${p.note}</p></section>`).join('');
+  $('component-formulas').innerHTML=d.parts.map((p,i)=>`<section id="component-${i}" class="component-entry"><button type="button" data-component="${i}" aria-pressed="false"><i style="background:#${colors[i].toString(16)}"></i><span>${p.label}</span></button><div class="signal-formula">${componentFormula(d,p,i)}</div><p>${p.note.replace(/c([₀₁₂₃₄₅₆₇₈₉₋]+)/g,(_,n)=>'X['+[...n].map(c=>'₀₁₂₃₄₅₆₇₈₉₋'.indexOf(c)===10?'-':'₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).join('')+']')}</p></section>`).join('');
   document.querySelectorAll('[data-component]').forEach(b=>b.onclick=()=>select(Number(b.dataset.component),false));updateCopy();v.render();
  }
  function animate(to){
@@ -91,7 +95,9 @@ if(v){
    }
    mergedLabel.element.hidden=spread>=.01;v.canvas.dataset.signalSpread=spread.toFixed(3);drawnSpread=spread;drawnSelected=selected;
   }
+  root.visible=!domainMode;if(domainMode)for(const label of labels)label.element.hidden=true;
   return Boolean(animation);
  });
+ document.querySelectorAll('[data-domain-mode]').forEach(b=>b.onclick=()=>{domainMode=b.dataset.domainMode==='domains';$('signal-domains').hidden=!domainMode;document.querySelectorAll('[data-domain-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawnSpread=NaN;updateCopy();v.render();});
  build();
 }

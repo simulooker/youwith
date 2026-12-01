@@ -9,7 +9,7 @@ assert.deepEqual(Array.from(vm.runInContext('noticesByPublishedDate().map(row=>r
 vm.runInContext('noticeGrouping="type"',c);
 let html=vm.runInContext('noticeResults()',c);
 assert.ok(!html.includes('data-notice-group='));assert.equal((html.match(/class="notice-row"/g)||[]).length,4);
-assert.ok(html.indexOf('기관B 새 공지')<html.indexOf('기관A 옛 공지'));assert.ok(html.includes('게시일 확인 필요'));assert.ok(html.includes('게시 2026.11.16'));
+assert.ok(html.indexOf('기관B 새 공지')<html.indexOf('기관A 옛 공지'));assert.ok(html.includes('게시글확인필요'));assert.ok(html.includes('게시 2026.11.16'));
 vm.runInContext('noticeSearch="새 공지"',c);assert.equal(vm.runInContext('noticesByPublishedDate().length',c),1);
 vm.runInContext('noticeSearch="";enabledNoticeSources.delete("b")',c);assert.equal(vm.runInContext('noticesByPublishedDate().length',c),2);
 vm.runInContext('noticeGrouping="source"',c);assert.ok(vm.runInContext('noticeResults()',c).includes('data-notice-group="a"'));

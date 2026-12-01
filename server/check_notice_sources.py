@@ -104,6 +104,12 @@ def attach_publication_dates(entries,text,final_url='',source_id=None):
     for row in re.findall(r'<tr\b.*?</tr>|<li\b.*?</li>',text,re.S|re.I):
         stamp=row_publication_date(row,allow_time=source_id=='education')
         if not stamp:continue
+        if source_id in ('nccoss','aicoss'):
+            post=re.search(r'movePageView\((\d+)\)',row)
+            if post:
+                hidden=re.search(r'id="b_link_\d+"\s+value="([^"]+)"',row)
+                target=hidden.group(1) if hidden and hidden.group(1).startswith(('https://','http://')) else urllib.parse.urljoin(final_url,'view/'+post.group(1))
+                metadata[html.unescape(target)]=(stamp,None)
         parser=Links();parser.feed(DATE_NODE.sub('',row))
         for link in parser.links:
             url=urllib.parse.urljoin(final_url,html.unescape(link['url']))

@@ -20,3 +20,27 @@ class PublicationTests(unittest.TestCase):
             item=normalize_item(provider,row,application_period,category,relevant,'2026-11-17')
             self.assertTrue(item['publishedAt'].startswith('2026-11-'))
             self.assertIsNone(item['endsAt'])
+
+
+class ScriptLinkPublicationTests(unittest.TestCase):
+    def test_nccoss_javascript_link_keeps_its_own_publication_date(self):
+        html='<tr><td><a href="javascript:movePageView(390);"><strong class="cutText">ETRI 견학 신청(~11/23)</strong></a><input id="b_link_390" value="0"></td><td>2026.11.11</td></tr>'
+        rows=audit.entries_for({'id':'nccoss'},'https://jnu.nccoss.kr/www/notice/',html,[])
+        self.assertEqual(rows[0].get('publishedAt'),'2026-11-11')
+        self.assertEqual(rows[0]['url'],'https://jnu.nccoss.kr/www/notice/view/390')
+
+
+class BoardPagingTests(unittest.TestCase):
+    def test_visible_nccoss_buttons_and_semiconductor_pno(self):
+        from refresh_notices import pagination_urls
+        script='function movePage(num){var bd = encodeURI("notice");var searchOption = encodeURI("");var searchItem = encodeURI("");var cate = encodeURI("");location.href="./?bd=" + bd + "&page=" + num + "&searchOption=" + searchOption;}'
+        body='<button onclick="movePage(2);">2</button>'+script
+        urls=pagination_urls({'id':'nccoss'},'https://jnu.nccoss.kr/www/notice/',body,[])
+        self.assertEqual(len(urls),1)
+        self.assertIn('bd=notice&page=2',urls[0])
+        urls=pagination_urls({'id':'semiconductor'},'https://x/?menu=63','',[{'title':'2','url':'https://x/?menu=63&pno=2'}])
+        self.assertEqual(urls,['https://x/?menu=63&pno=2'])
+    def test_pinned_recent_dates_do_not_hide_an_older_ordinary_page(self):
+        from refresh_notices import ordinary_page_dates
+        body='<tr class="kboard-list-notice"><td><a href="?uid=1&mod=document">AI 모집</a><div class="kboard-list-date">2026.11.20</div></td></tr><tr><td><a href="?uid=2&mod=document">AI 모집</a><div class="kboard-list-date">2026.08.01</div></td></tr>'
+        self.assertEqual([str(d) for d in ordinary_page_dates({'id':'software'},'https://x/',body,[])],['2026-08-01'])

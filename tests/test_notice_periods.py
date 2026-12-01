@@ -7,6 +7,27 @@ from refresh_notices import application_period, relevant, article_html, post_key
 
 
 class PeriodTests(unittest.TestCase):
+    def test_english_technology_keywords_can_touch_korean_words(self):
+        for title in ['AI컴퓨팅 지원사업 모집','SW융합 교육 참가자 모집','6G통신 연구개발 공모','FPGA설계 경진대회 모집']:
+            self.assertTrue(relevant({'id':'msit'},title),title)
+        self.assertFalse(relevant({'id':'msit'},'CHAIR 만들기 체험 모집'))
+
+    def test_course_enrollment_is_not_the_internship_application_window(self):
+        body='<p>학생 모집 기간: 2026년 11월 11일 18:00까지</p><p>2026년 11월 12일 ~ 11월 13일 2차 수강신청 기간 내 현장실습 교과목 신청</p>'
+        result=application_period({'title':'2026 AI 인턴십 학생 모집'},body)
+        self.assertEqual(result['endsAt'],'2026-11-11')
+    def test_results_are_excluded_but_followup_recruitment_is_allowed(self):
+        for title in ['AI 경진대회 심사 결과 안내','반도체 경진대회 수상자 안내','AI 프로젝트 최종 선정 결과 공고']:
+            self.assertFalse(relevant({'id':'software'},title))
+        self.assertTrue(relevant({'id':'software'},'AI 경진대회 수상자 대상 창업 지원 모집'))
+
+    def test_self_closing_article_tags_do_not_truncate_deadline(self):
+        html='<div class="kboard-content"><p>AI 인턴십 모집</p><br /><img src="poster.png" /><p>신청기간: 2026.11.01 ~ 2026.11.11</p></div><p>메뉴 날짜 2027.12.31</p>'
+        body=article_html(html)
+        self.assertIn('2026.11.11',body)
+        self.assertNotIn('2027.12.31',body)
+        self.assertEqual(application_period({'title':'2026 AI 인턴십 모집'},body)['endsAt'],'2026-11-11')
+
     def test_application_range_and_event_date_are_separate(self):
         result = application_period({'title': '2026 AI 교육 모집'}, '<p>접수기간: 2026.11.01 ~ 11.20</p><p>교육기간: 2026.12.01 ~ 12.20</p>')
         self.assertEqual((result['startsAt'], result['endsAt']), ('2026-11-01', '2026-11-20'))

@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 import time
 from urllib.error import HTTPError
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import urljoin, urlsplit, urlunsplit, urlencode
 from robots_policy import RobotsPolicy
 import xml.etree.ElementTree as ET
 
@@ -25,9 +25,9 @@ from notice_window import within_window, published_date, cutoff
 ROOT = audit.ROOT
 KST = timezone(timedelta(hours=9))
 BOT = 'YouWith-NoticeCheck'
-TECH = re.compile(r'\bAI\b|\bSW\b|\bIT\b|\bICT\b|소프트웨어|전자|컴퓨터|반도체|통신|프로그래밍|코딩|데이터|인공지능|로봇|임베디드|해커톤|캡스톤|정보보안|사이버|클라우드|자율주행|개발자|디지털|빅데이터|머신러닝|딥러닝|공학|정보통신|네트워크|무선|위성통신|안테나|신호처리|영상처리|전력전자|전자파|광전자|팹리스|파운드리|웨이퍼|리소그래피|노광|식각|증착|클린룸|회로설계|집적회로|컴퓨터구조|\bFPGA\b|\bASIC\b|\bSoC\b|\bRTL\b|\bEDA\b|\bVLSI\b|\bUVM\b|\bTCAD\b|\b5G\b|\b6G\b|\bIoT\b', re.I)
+TECH = re.compile(r'(?<![A-Za-z0-9])AI(?![A-Za-z0-9])|(?<![A-Za-z0-9])SW(?![A-Za-z0-9])|(?<![A-Za-z0-9])IT(?![A-Za-z0-9])|(?<![A-Za-z0-9])ICT(?![A-Za-z0-9])|소프트웨어|전자|컴퓨터|반도체|통신|프로그래밍|코딩|데이터|인공지능|로봇|임베디드|해커톤|캡스톤|정보보안|사이버|클라우드|자율주행|개발자|디지털|빅데이터|머신러닝|딥러닝|공학|정보통신|네트워크|무선|위성통신|안테나|신호처리|영상처리|전력전자|전자파|광전자|팹리스|파운드리|웨이퍼|리소그래피|노광|식각|증착|클린룸|회로설계|집적회로|컴퓨터구조|(?<![A-Za-z0-9])FPGA(?![A-Za-z0-9])|(?<![A-Za-z0-9])ASIC(?![A-Za-z0-9])|(?<![A-Za-z0-9])SoC(?![A-Za-z0-9])|(?<![A-Za-z0-9])RTL(?![A-Za-z0-9])|(?<![A-Za-z0-9])EDA(?![A-Za-z0-9])|(?<![A-Za-z0-9])VLSI(?![A-Za-z0-9])|(?<![A-Za-z0-9])UVM(?![A-Za-z0-9])|(?<![A-Za-z0-9])TCAD(?![A-Za-z0-9])|(?<![A-Za-z0-9])5G(?![A-Za-z0-9])|(?<![A-Za-z0-9])6G(?![A-Za-z0-9])|(?<![A-Za-z0-9])IoT(?![A-Za-z0-9])', re.I)
 OPPORTUNITY = re.compile(r'모집|신청|접수|공모|경진|대회|해커톤|서포터즈|지원사업|인턴|교육|프로그램|장학|부트캠프|캡스톤|프로젝트')
-EXCLUDE = re.compile(r'결과\s*발표|선정\s*결과|합격자|현황조|만족도|채용공고|교원|교수|조교|교육공무원|대학원생|대학원\s*신입|초중고|초등|중학생|고등학생|졸업|수강신청|학점교류|안전교육|폭력|백일장|전공배정')
+EXCLUDE = re.compile(r'수상자\s*(?:발표|안내|공고)|수상작\s*(?:발표|안내|공고)|(?:신청|심사|선발)\s*결과|설명회\s*링크\s*안내|결과\s*(?:발표|안내|공고|공지)|선정\s*결과|합격자|현황조|만족도|채용공고|교원|교수|조교|교육공무원|대학원생|대학원\s*신입|초중고|초등|중학생|고등학생|졸업|수강신청|학점교류|안전교육|폭력|백일장|전공배정')
 CORE = {'eceng', 'nccoss', 'aicoss', 'semiconductor', 'software', 'icee', 'engineering'}
 DATE = re.compile(r'(?:(20\d{2})\s*[.년/\-]\s*)?(\d{1,2})\s*[.월/\-]\s*(\d{1,2})\s*일?')
 APPLICATION = re.compile(r'(?:(?:모집|접수|신청|지원|제출|공모)\s*(?:기간|일정|기한|마감)|원서\s*접수)')
@@ -75,6 +75,7 @@ class Article(HTMLParser):
             self.parts.append(self.get_starttag_text())
 
     def handle_endtag(self, tag):
+        if tag in {'br','hr','img','input','meta','link','source','wbr'}:return
         if self.depth:
             self.parts.append(f'</{tag}>')
             self.depth -= 1
@@ -141,6 +142,7 @@ def application_period(entry, body):
         label = APPLICATION.search(line)
         if not label:
             continue
+        if re.search(r'수강\s*$',line[:label.start()]):continue
         snippet = line[label.start():]
         # Tables often put the label and value on separate lines. Do not consume event dates.
         if not DATE.search(snippet):
@@ -243,6 +245,32 @@ def links_from(url, body):
     return [{'title': row['text'], 'url': urljoin(url, row['url'])} for row in parser.links]
 
 
+def pagination_urls(source,final,body,links):
+    targets=[]
+    for link in links:
+        if urlsplit(link['url']).netloc!=urlsplit(final).netloc:continue
+        if (link['title'].isdigit() or re.search(r'다음|next|»',link['title'],re.I)) and re.search(r'[?&](?:page|pageid|pageIndex|pno)=\d+',link['url'],re.I):targets.append(link['url'])
+    if source['id']=='nccoss':
+        # Read the site's visible page buttons and its literal URL template; never execute JS.
+        script=re.search(r'function movePage\(num\)\s*\{(.*?)\}',body,re.S)
+        if script and '"&page=" + num' in script[1]:
+            values=dict(re.findall(r'var (\w+) = encodeURI\("([^"]*)"\)',script[1]))
+            if all(key in values for key in ('bd','searchOption','searchItem','cate')):
+                for number in re.findall(r'onclick=["\']movePage\((\d+)\);',body):
+                    targets.append(urljoin(final,'./?'+urlencode({'bd':values['bd'],'page':number,'searchOption':values['searchOption'],'searchItem':values['searchItem'],'cate':values['cate']})))
+    return list(dict.fromkeys(targets))
+
+def ordinary_page_dates(source,final,body,links):
+    rows=re.findall(r'<tr\b.*?</tr>',body,re.S|re.I)
+    ordinary=[]
+    for row in rows:
+        first=re.search(r'<(?:td|th)\b[^>]*>(.*?)</(?:td|th)>',row,re.S|re.I)
+        if re.search(r'kboard-list-notice|alt=["\']공지글',row,re.I) or first and audit.plain(first[1]).lower() in ('notice','공지'):continue
+        ordinary.extend(audit.entries_for(source,final,row,links_from(final,row)))
+    entries=ordinary if rows else audit.entries_for(source,final,body,links)
+    return [day for entry in entries if (day:=published_date(entry.get('publishedAt')))]
+
+
 def post_key(source, entry):
     if source['id'] == 'software':
         match = re.search(r'[?&]uid=(\d+)', entry['url'])
@@ -281,18 +309,11 @@ def collect(source, previous, cached=False):
                     entry = {'title': audit.plain(item.findtext('title', '')), 'url': urljoin(feed_final, item.findtext('link', '')), 'publishedAt': item.findtext('pubDate', '')}
                     entries[entry['url']] = entries.get(entry['url'], {}) | entry
                 result['method'] = 'RSS'
-            page_dates=[published_date(entry.get('publishedAt')) for entry in audit.entries_for(source,final,body,links)]
-            page_dates=[day for day in page_dates if day]
+            page_dates=ordinary_page_dates(source,final,body,links)
             if page_dates and max(page_dates)<cutoff(datetime.now(KST).date()):
                 queue.clear();break
-            for link in links:
-                target = link['url']
-                # Follow only pagination visibly supplied by the same board, never invented URLs.
-                if urlsplit(target).netloc != urlsplit(source['url']).netloc:
-                    continue
-                if (link['title'].isdigit() or re.search(r'다음페이지|다음|next|»', link['title'], re.I)) and re.search(r'[?&](?:page|pageid|pageIndex)=\d+', target, re.I):
-                    if target not in seen and target not in queue:
-                        queue.append(target)
+            for target in pagination_urls(source,final,body,links):
+                if target not in seen and target not in queue:queue.append(target)
         except Exception as error:
             result['errors'].append(str(error))
             break
@@ -307,6 +328,7 @@ def collect(source, previous, cached=False):
         if not within_window(entry.get('publishedAt'),today):continue
         title_period = application_period(entry, '')
         if title_period['endsAt'] and title_period['endsAt'] < today:
+            result['notices'].append({**entry,**title_period,'category':category(entry['title']),'status':'closed'})
             continue
         body, restricted = '', False
         try:
@@ -321,8 +343,6 @@ def collect(source, previous, cached=False):
         if not relevant(source, entry['title'], article):
             continue
         period = application_period(entry, body if not restricted else '')
-        if period['endsAt'] and period['endsAt'] < today:
-            continue
         notice = {key: entry[key] for key in ('title', 'url')}
         notice['publishedAt']=entry.get('publishedAt')
         notice.update(period, category=category(entry['title']), loginRequired=restricted, status='unknown')
@@ -374,8 +394,8 @@ def main(cached=False, apis_only=False):
     checked = datetime.now(KST).isoformat(timespec='seconds')
     sources.append(collect_other(previous.get('other'), ROOT / 'db/notice-api-settings.json', checked, application_period, category, relevant, cached=cached))
     configs={source['id']:source for source in audit.SOURCES}
-    sources=[retain(ROOT,configs.get(result['id'],{'id':result['id']}),result,previous.get(result['id']),datetime.now(KST).date().isoformat()) if not apis_only or result['id']=='other' or configs.get(result['id'],{}).get('collection')!='public-board' else result for result in sources]
-    data = {'checkedAt': checked, 'publicationWindow': {'months':2,'unknownPublication':'hidden'}, 'schedule': '매일 09:00 · 한국 시간', 'sources': sources}
+    sources=[retain(ROOT,configs.get(result['id'],{'id':result['id']}),result,previous.get(result['id']),datetime.now(KST).date().isoformat(),exclude_pattern=EXCLUDE) if not apis_only or result['id']=='other' or configs.get(result['id'],{}).get('collection')!='public-board' else result for result in sources]
+    data = {'checkedAt': checked, 'publicationWindow': {'months':2,'unknownPublication':'show-with-review-label'}, 'schedule': '매일 09:00 · 한국 시간', 'sources': sources}
     temp = output.with_suffix('.tmp')
     temp.write_text('let NOTICE_DATA = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')
     temp.replace(output)

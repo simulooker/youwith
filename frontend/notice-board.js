@@ -268,7 +268,9 @@ function periodText(item) {
     : `시작일 미확인 · ${item.endsAt.replaceAll("-", ".")} 마감`;
 }
 function noticeRow(item, sourceName = "") {
-  const status = !item.endsAt
+  const status = !item.publishedAt
+    ? "게시글확인필요"
+    : !item.endsAt
     ? "기간 확인 필요"
     : item.startsAt && item.startsAt > noticeToday()
       ? "모집 예정"
@@ -295,6 +297,7 @@ function deduplicateNoticeRows(rows) {
     const candidates=[...(url ? byUrl.get(url)||[] : []), ...(titleKey ? byTitle.get(titleKey)||[] : [])];
     const same=candidates.find(existing=>{
       const other=existing.item;
+      if(item.providerId && item.providerId===other.providerId && item.externalId && other.externalId && item.externalId!==other.externalId)return false;
       if (item.startsAt && other.startsAt && item.startsAt!==other.startsAt) return false;
       if (item.endsAt && other.endsAt && item.endsAt!==other.endsAt) return false;
       return true;
@@ -365,7 +368,7 @@ function noticesByPublishedDate() {
 }
 function noticePublishedLabel(item) {
   const time=noticePublishedTime(item);
-  return time===null ? '게시일 확인 필요' : '게시 '+new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(time).replaceAll('-','.');
+  return time===null ? (item.publicationRange?.basis==='official-api-registration-query' ? '게시일 미제공 · 최근 2개월 조회' : '게시글확인필요 · 게시일 미확인') : '게시 '+new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(time).replaceAll('-','.');
 }
 function noticeChronologicalList() {
   const rows=noticesByPublishedDate();

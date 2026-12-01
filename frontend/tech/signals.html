@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="guided-labs.css?v=2">
 <link rel="stylesheet" href="immersive-layout.css?v=1">
 <link rel="stylesheet" href="teaching-labs.css?v=3">
+<link rel="stylesheet" href="signal-domains.css?v=1">
 </head>
 <body class="immersive-lab" data-panel-open="false">
 <header class="lab-header">
@@ -27,13 +28,14 @@
 <section class="lab nn-lab guided-lab signal-lab" aria-labelledby="lab-title">
 <div class="lab-title">
 <h1 id="lab-title">신호와 시스템</h1>
-<p>파형을 분해하고, 다시 합쳐보세요.</p>
+<p>시간과 주파수, 서로 다른 두 축으로 읽어요.</p>
 </div>
 <div id="scene">
 <canvas id="lab-canvas" tabindex="0" aria-label="원래 신호와 주파수별 성분이 분해·합성되는 3D 그래프. 좌클릭 회전, 우클릭 이동, 휠 확대">
 </canvas>
 <div id="scene-message" class="scene-message" role="status">학습 기록을 불러오고 있어요.</div>
 </div>
+<section id="signal-domains" aria-label="시간과 주파수 영역 비교"></section>
 <aside class="lab-controls" aria-labelledby="learning-title" id="explanation-panel">
 <div class="explanation-heading">
 <h2 id="learning-title">푸리에 변환 살펴보기</h2>
@@ -52,20 +54,20 @@
 
 
 <details class="lab-chapter" id="signal-chapter" name="lab-chapters" open>
-<summary><h3>쪼개고 합치기</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<summary><h3>시간 영역 ↔ 주파수 영역</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
 <div class="chapter-content">
-<div class="signal-families">
+<div class="domain-modes"><button type="button" data-domain-mode="domains" aria-pressed="true">시간 ↔ 주파수</button><button type="button" data-domain-mode="components" aria-pressed="false">성분별 시간 파형</button></div><div class="signal-families">
 <button type="button" data-signal-family="fs" aria-pressed="true">FS<small>연속 · 주기</small></button>
 <button type="button" data-signal-family="ft" aria-pressed="false">FT<small>연속 · 비주기</small></button>
 <button type="button" data-signal-family="dtfs" aria-pressed="false">DTFS<small>이산 · 주기</small></button>
 <button type="button" data-signal-family="dtft" aria-pressed="false">DTFT<small>이산 · 비주기</small></button>
 </div>
 <p id="signal-description" class="transform-description"></p>
-<div class="control-pair" id="signal-actions"><button id="signal-split" type="button">성분으로 펼치기</button><button id="signal-join" type="button" disabled>하나로 모으기</button></div>
+<div class="control-pair" id="signal-actions"><button id="signal-split" type="button">x[n] → X[e<sup>jω</sup>]</button><button id="signal-join" type="button" disabled>X[e<sup>jω</sup>] → x[n]</button></div>
 <p id="signal-state" class="signal-status" aria-live="polite"></p>
 <div class="transform-equations" aria-label="분석과 합성 공식">
-<section id="synthesis-row" data-active="true"><h4>합치기 <span>합성 · Synthesis</span></h4><div id="signal-formula" class="signal-formula"></div></section>
-<section id="analysis-row" data-active="false"><h4>쪼개기 <span>분석 · Analysis</span></h4><div id="signal-analysis-formula" class="signal-formula"></div></section>
+<section id="synthesis-row" data-active="true"><h4>시간 신호 복원 <span>합성 · Synthesis</span></h4><div id="signal-formula" class="signal-formula"></div></section>
+<section id="analysis-row" data-active="false"><h4>주파수 표현 계산 <span>분석 · Analysis</span></h4><div id="signal-analysis-formula" class="signal-formula"></div></section>
 </div><p id="formula-symbols" class="formula-symbols"></p>
 <div class="signal-example"><h4>같은 위치에서 더하면</h4><p id="signal-example"></p><p class="control-note">파형 위의 점은 이 위치의 값입니다. 서로 다른 주파수를 같은 시간 위치에서 더해 원래 신호를 만듭니다.</p></div>
 </div></details><details class="lab-chapter" id="components-chapter" name="lab-chapters">
@@ -102,23 +104,23 @@
 <tbody>
 <tr>
 <td>FT</td>
-<td>연속·비주기</td>
-<td>연속·비주기</td>
+<td>x(t)<br>연속·비주기</td>
+<td>X(jω)<br>연속</td>
 </tr>
 <tr>
 <td>FS</td>
-<td>연속·주기</td>
-<td>이산 계수</td>
+<td>x(t)<br>연속·주기</td>
+<td>X[k]<br>이산 계수</td>
 </tr>
 <tr>
 <td>DTFT</td>
-<td>이산·비주기</td>
-<td>연속·2π 주기</td>
+<td>x[n]<br>이산·비주기</td>
+<td>X[e<sup>jω</sup>]<br>연속·2π 주기</td>
 </tr>
 <tr>
 <td>DTFS</td>
-<td>이산·N 주기</td>
-<td>이산·N 주기</td>
+<td>x[n]<br>이산·N 주기</td>
+<td>X[k]<br>이산·N 주기</td>
 </tr>
 </tbody>
 </table>
@@ -131,7 +133,7 @@
 </details>
 <p class="lab-disclaimer">원리 이해를 위한 예제 · 계산 결과를 저장해 표시합니다.</p>
 </aside>
-<div class="scene-hint">색깔별 주파수 성분 · 금색 합친 신호 · 우클릭 시점 이동</div>
+<div class="scene-hint">성분별 시간 파형 보기에서 3D 회전·이동이 가능합니다.</div>
 <button class="toggle-explanation" type="button" id="toggle-explanation" aria-controls="explanation-panel" aria-expanded="false">
 <svg viewBox="0 0 24 24" aria-hidden="true">
 <path d="M4 5h16v14H4zM8 9h8M8 13h6">
@@ -142,7 +144,7 @@
 <script src="../deployment.js?v=24">
 </script>
 <script type="module">
-try{if(!globalThis.YOUWITH_PUBLIC_PREVIEW){const r=await fetch('/api/me',{cache:'no-store'});if(r.status===401){sessionStorage.setItem('youwith.returnHash','#blog');location.replace('/login.html');throw Error('로그인 필요');}if(!r.ok)throw Error('연결 실패');}await import('./lab-interface.js?v=1');await import('./signals.js?v=4');}
+try{if(!globalThis.YOUWITH_PUBLIC_PREVIEW){const r=await fetch('/api/me',{cache:'no-store'});if(r.status===401){sessionStorage.setItem('youwith.returnHash','#blog');location.replace('/login.html');throw Error('로그인 필요');}if(!r.ok)throw Error('연결 실패');}await import('./lab-interface.js?v=1');await import('./signals.js?v=5');}
 catch{const message=document.querySelector('#scene-message');message.hidden=false;message.textContent='화면을 열지 못했어요. 연결을 확인하고 새로고침해주세요.';}
 </script>
 

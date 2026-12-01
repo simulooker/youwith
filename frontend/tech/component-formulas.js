@@ -7,7 +7,7 @@ const bound=v=>Math.abs(v)<1e-10?mn(0):mn(Number((v/Math.PI).toFixed(2)))+pi;
 export function componentFormula(d,p,i){
  let rhs;
  if(p.kind==='band'){
-  const X=d.id==='ft'?mi('X')+mo('(')+w+mo(')'):mi('X')+mo('(')+sup(mi('e'),j+w)+mo(')');
+  const X=d.id==='ft'?mi('X')+mo('(')+j+w+mo(')'):mi('X')+mo('[')+sup(mi('e'),j+w)+mo(']');
   const integrand=mi('Re')+mo('{')+X+sup(mi('e'),j+w+argument(d))+mo('}');
   rhs=frac(mn(1),pi)+`<msubsup><mo>∫</mo>${row(bound(p.low))}${row(bound(p.high))}</msubsup>`+integrand+mi('dω');
  }else{

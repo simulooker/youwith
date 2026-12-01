@@ -28,3 +28,6 @@ assert.ok(vm.runInContext('sourceCheckboxes().includes("data-notice-source=\\"ks
 vm.runInContext('enabledNoticeSources.delete("kstartup");enabledNoticeSources.delete("msit");enabledNoticeSources.delete("mss")',c);
 assert.equal(vm.runInContext('calendarNotices().length',c),0);
 console.log('Cross-source duplicate notices, different rounds, list/calendar agreement, unknown periods and source toggles passed.');
+
+c.apiRows=[{source:{id:'kstartup'},item:{title:'같은 신청 폼을 쓰는 AI 모집',url:'https://example.org/shared',providerId:'kstartup',externalId:'1'}},{source:{id:'kstartup'},item:{title:'같은 신청 폼을 쓰는 AI 모집',url:'https://example.org/shared',providerId:'kstartup',externalId:'2'}}];
+assert.equal(vm.runInContext('deduplicateNoticeRows(apiRows).length',c),2);
