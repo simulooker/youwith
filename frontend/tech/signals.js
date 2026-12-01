@@ -1,4 +1,5 @@
-import {mountDomains,NOTATION,notationMarkup} from './signal-domains.js?v=1';
+import {NOTATION,notationMarkup} from './signal-domains.js?v=2';
+import {mountPeriodLab} from './signal-period.js?v=2';
 import {THREE,createViewer,solid} from './lab-viewer.js?v=6';
 import {COMPONENTS} from './signal-components.js?v=1';
 import {signalFormula} from './signal-formulas.js?v=3';
@@ -8,7 +9,7 @@ import {revealExplanation} from './lab-interface.js?v=1';
 
 const v=createViewer({cameraPosition:[0,2.8,28],target:[0,0,0]});
 if(v){
- let domainMode=true;const domains=mountDomains(document.getElementById('signal-domains'));
+ let domainMode=true;mountPeriodLab(document.getElementById('signal-domains'));
  const $=id=>document.getElementById(id),colors=[0x73dedb,0xc5a2ff,0xf4c874,0xf29cbc],gold=new THREE.Color(0xf1ce86),muted=new THREE.Color(0x536777);
  const descriptions={
   fs:['FS · 주기 연속 신호의 푸리에 급수','쪼개서 계수를 찾고, 더해서 복원합니다.','반복 파형의 주파수 구성을 볼 때 씁니다.'],
@@ -40,7 +41,7 @@ if(v){
  }
  function updateCopy(){
   const d=COMPONENTS[family],target=animation?.to,split=target===1||(target===undefined&&spread===1),state=signalButtonState(spread,target??null);
-  domains.update(d,split);const names=NOTATION[d.id];
+  const names=NOTATION[d.id];
   $('signal-split').innerHTML=notationMarkup(names[0]+' → '+names[1]);$('signal-join').innerHTML=notationMarkup(names[1]+' → '+names[0]);
   $('signal-description').textContent=d.id==='dtft'?'시간의 n은 정수, 주파수의 ω는 실수입니다. 아래 슬라이더로 눈금 사이 주파수도 확인해보세요.':d.id==='fs'?'연속 시간 x(t)의 주기 파형을 정수 k에 놓인 X[k]로 표현합니다.':d.id==='ft'?'연속 시간 x(t)를 연속 주파수 X(jω)로 표현합니다.': '정수 n에 놓인 주기 수열을 정수 k에 놓인 주기 계수 X[k]로 표현합니다.';
   $('signal-state').textContent=domainMode?(split?'주파수 영역 강조 · 시간 그래프와 함께 비교':'시간 영역 강조 · 주파수 그래프와 함께 비교'):animation?(target===1?'파형을 주파수 성분으로 나누는 중':'성분을 한 파형으로 결합하는 중'):spread===1?'주파수별 성분':d.exact?'합쳐진 원래 신호':'합쳐진 신호 · 유한 대역 근사';
@@ -98,6 +99,6 @@ if(v){
   root.visible=!domainMode;if(domainMode)for(const label of labels)label.element.hidden=true;
   return Boolean(animation);
  });
- document.querySelectorAll('[data-domain-mode]').forEach(b=>b.onclick=()=>{domainMode=b.dataset.domainMode==='domains';$('signal-domains').hidden=!domainMode;document.querySelectorAll('[data-domain-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawnSpread=NaN;updateCopy();v.render();});
+ document.querySelectorAll('[data-domain-mode]').forEach(b=>b.onclick=()=>{domainMode=b.dataset.domainMode==='domains';$('signal-domains').hidden=!domainMode;document.querySelector('.signal-lab').dataset.signalView=domainMode?'domains':'components';document.querySelectorAll('[data-domain-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawnSpread=NaN;updateCopy();v.render();});
  build();
 }

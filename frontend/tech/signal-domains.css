@@ -4,3 +4,18 @@
 .signal-lab #signal-actions button sup,.domain-heading sup,.domain-plots sup{font-size:.75em}.signal-lab:has([data-domain-mode="domains"][aria-pressed="true"]) .signal-example{display:none}
 
 #signal-domains svg{height:auto;stroke:none}#signal-actions button{display:block}.frequency-probe output{overflow-wrap:anywhere}
+
+.period-groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}.period-groups button{border:1px solid #4c6779;border-radius:8px;min-height:52px;background:#122536;color:#d8e8f2;font-size:14px;padding:8px 12px;text-align:left}.period-groups strong{display:block;font-size:17px}.period-groups button[aria-pressed=true]{border-color:#80dce0;background:#244650;color:#edffff}.period-control{margin-bottom:22px}.period-control>div:first-child{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}.period-control output{color:#f0cb80;font-weight:650;font-variant-numeric:tabular-nums}.period-control input{width:100%;min-height:36px;accent-color:#80dce0;cursor:pointer}.period-endpoints{display:flex;justify-content:space-between;font-size:12px;color:#c4dae6}.period-control p{font-size:13px;line-height:1.6;color:#c4dae6;margin:10px 0 0}.period-envelope{stroke:#eac383;stroke-width:1.5;stroke-dasharray:5 5;fill:none}.period-scale{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:14px;line-height:1.6;cursor:pointer}.period-scale input{width:18px;height:18px;flex-shrink:0;accent-color:#80dce0}#period-normalization{font-size:13px;line-height:1.7;color:#c4dae6}.period-probe{border-top:1px solid #345064;margin-top:18px}.period-probe summary{min-height:44px;padding:12px 0;font-size:14px;cursor:pointer}#period-guide h3{font-size:21px;color:#f0cb80;margin:22px 0 12px}#period-guide dl{margin:0}#period-guide dt{font-size:13px;color:#a6dec4;margin-top:14px}#period-guide dd{font-size:14px;margin:3px 0 0;line-height:1.6}.period-relation{font-size:19px!important;color:#f0cb80!important}.signal-lab[data-signal-view=domains] #signal-chapter .chapter-content>:not(.domain-modes):not(#period-guide),.signal-lab[data-signal-view=domains] #components-chapter,.signal-lab[data-signal-view=domains] #formula-chapter,.signal-lab[data-signal-view=domains] #analysis-chapter,.signal-lab[data-signal-view=domains] .lab-utility{display:none}.signal-lab[data-signal-view=components] #period-guide{display:none}#signal-domains:has(.period-control) .domain-heading{margin-bottom:8px}#signal-domains:has(.period-control) .domain-heading strong{font-size:21px}#signal-domains:has(.period-control) .domain-plots{gap:16px}.period-groups button:focus-visible,.period-control input:focus-visible,.period-probe summary:focus-visible{outline:2px solid #f0cb80;outline-offset:4px}@media(max-width:800px){.period-groups{gap:8px}.period-groups button{font-size:12px;padding:8px}.period-groups strong{font-size:16px}.period-control>div:first-child{font-size:14px}}
+
+.period-plot-notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;color:#c4dae6;font-size:13px;line-height:1.6}
+.period-plot-notes p{margin:8px 0 0}
+#signal-domains:has(.period-probe:not([open])) :is(.probe-line,.probe-dot){display:none}
+@media(max-width:1100px){.period-plot-notes{grid-template-columns:1fr;gap:0}}
+@media(max-width:800px){
+  .period-groups{margin-bottom:12px}
+  .period-control{margin-bottom:12px}
+  .period-control p{margin-top:6px}
+  #signal-domains:has(.period-control) .domain-plots{gap:4px}
+  .domain-plots section{padding:4px 0}
+  .domain-plots h2{margin-bottom:2px}
+}
